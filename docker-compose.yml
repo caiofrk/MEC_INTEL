@@ -1,0 +1,36 @@
+# ─── MEC_INTEL — Docker Compose ──────────────────────────────────────────────
+# Usage: docker compose up
+# The backend will be available at http://localhost:8000
+# API docs: http://localhost:8000/docs
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: mec_intel_backend:latest
+    container_name: mec_intel_api
+    restart: unless-stopped
+
+    ports:
+      - "8000:8000" # Exposed to Flutter app on localhost
+
+    volumes:
+      # Persist FAISS index, uploaded PDFs, and downloaded models
+      - ./backend/data:/app/data
+      - ./backend/models:/app/models
+
+    environment:
+      # Override any .env defaults here
+      MODEL_PATH: /app/models/llama-3.2-3b-instruct-q4_k_m.gguf
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/data/uploads
+      LLM_THREADS: "4" # RPi 5 has 4 cores — use all
+      LLM_CONTEXT_LENGTH: "2048"
+
+    # CPU limits — be gentle on shared ARM hardware
+    deploy:
+      resources:
+        limits:
+          cpus: "3.5"
+          memory: "3.5G"

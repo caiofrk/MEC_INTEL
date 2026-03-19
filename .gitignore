@@ -1,0 +1,25 @@
+# IDEs
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/venv/
+**/env/
+**/.env
+
+# Flutter (though frontend/.gitignore should handle most)
+**/build/
+**.dart_tool/
+**.flutter-plugins*
+**/ios/Flutter/.last_build_id
+
+# Backend Data
+backend/data/
